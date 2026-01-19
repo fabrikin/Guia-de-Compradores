@@ -1,0 +1,2284 @@
+<!doctype html>
+<html lang="es" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guía Tu Primera Casa</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        box-sizing: border-box;
+      }
+      * {
+        font-family: "Plus Jakarta Sans", sans-serif;
+      }
+
+      .gradient-text {
+        background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #06b6d4 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .card-hover {
+        transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .card-hover:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 40px -12px rgba(59, 130, 246, 0.25);
+      }
+
+      .blob-animation {
+        animation: blob 7s infinite;
+      }
+      @keyframes blob {
+        0%,
+        100% {
+          transform: translate(0, 0) scale(1);
+        }
+        33% {
+          transform: translate(30px, -50px) scale(1.1);
+        }
+        66% {
+          transform: translate(-20px, 20px) scale(0.9);
+        }
+      }
+
+      .fade-in {
+        animation: fadeIn 0.7s ease-out forwards;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .scroll-smooth {
+        scroll-behavior: smooth;
+      }
+
+      .nav-link {
+        position: relative;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg, #3b82f6, #06b6d4);
+        transition: width 0.3s ease;
+      }
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      .checklist-item {
+        transition: all 0.2s ease;
+      }
+      .checklist-item:hover {
+        background: #f0f9ff;
+      }
+
+      .accordion-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.35s ease-out;
+      }
+      .accordion-content.open {
+        max-height: 1400px;
+      }
+
+      .progress-bar {
+        background: linear-gradient(90deg, #3b82f6, #06b6d4, #10b981);
+        background-size: 200% 100%;
+        animation: shimmer 2s infinite;
+      }
+      @keyframes shimmer {
+        0% {
+          background-position: 200% 0;
+        }
+        100% {
+          background-position: -200% 0;
+        }
+      }
+
+      /* Premium tap feel */
+      .tap {
+        transform: translateZ(0);
+        transition: transform 0.12s ease, filter 0.2s ease, box-shadow 0.2s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .tap:active {
+        transform: scale(0.985);
+        filter: brightness(0.98);
+      }
+
+      /* Respect reduced motion */
+      @media (prefers-reduced-motion: reduce) {
+        .blob-animation,
+        .fade-in,
+        .progress-bar {
+          animation: none !important;
+        }
+        .card-hover {
+          transition: none !important;
+        }
+        .accordion-content {
+          transition: none !important;
+        }
+        .tap {
+          transition: none !important;
+        }
+        html {
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+  </head>
+
+  <body class="h-full bg-slate-50 text-slate-800 scroll-smooth">
+    <div class="fixed top-0 left-0 right-0 h-1 bg-slate-200" style="z-index: 60;">
+      <div id="topProgressBar" class="h-full progress-bar" style="width: 0%;"></div>
+    </div>
+
+    <!-- Sticky CTA Bar -->
+    <div id="stickyCta" class="fixed bottom-0 left-0 right-0 z-50 p-3 bg-white/90 backdrop-blur border-t border-slate-200">
+      <div class="max-w-4xl mx-auto flex gap-3">
+        <a
+          href="#contacto"
+          class="flex-1 bg-gradient-to-r from-violet-600 to-purple-600 text-white py-3 rounded-xl font-semibold text-center"
+        >
+          Revisar mi caso
+        </a>
+        <a
+          href="https://wa.me/13054790830"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-14 flex items-center justify-center bg-green-500 text-white rounded-xl"
+          aria-label="WhatsApp"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"
+            />
+          </svg>
+        </a>
+      </div>
+    </div>
+    <div id="app" class="h-full overflow-auto">
+      <!-- Navigation -->
+      <nav
+        id="navbar"
+        class="fixed top-0 w-full z-50 transition-all duration-300 bg-white/80 backdrop-blur-lg py-3"
+      >
+        <div class="max-w-5xl mx-auto px-4 flex justify-between items-center gap-3">
+          <div class="flex items-center gap-3">
+            <div
+              class="bg-gradient-to-br from-blue-600 to-cyan-500 p-2.5 rounded-xl text-white shadow-lg shadow-blue-500/30"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+              </svg>
+            </div>
+            <span class="font-bold text-lg text-slate-800">Guía de Primeros Compradores</span>
+          </div>
+
+          <!-- Right side -->
+          <div class="flex items-center gap-2">
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex gap-6">
+              <a
+                href="#intro"
+                class="nav-link text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors tap"
+                >Inicio</a
+              >
+              <a
+                href="#finanzas"
+                class="nav-link text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors tap"
+                >Finanzas</a
+              >
+              <a
+                href="#preaprobacion"
+                class="nav-link text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors tap"
+                >Preaprobación</a
+              >
+              <a
+                href="#prestamos"
+                class="nav-link text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors tap"
+                >Préstamos</a
+              >
+              <a
+                href="#busqueda"
+                class="nav-link text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors tap"
+                >Búsqueda</a
+              >
+              <a
+                href="#errores"
+                class="nav-link text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors tap"
+                >Errores</a
+              >
+              <a
+                href="#contacto"
+                class="nav-link text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors tap"
+                >Contacto</a
+              >
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="menuToggle" class="tap p-2 text-slate-700 md:hidden rounded-lg hover:bg-slate-100">
+              <svg
+                id="menuIcon"
+                xmlns="http://www.w3.org/2000/svg"
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <line x1="4" x2="20" y1="12" y2="12" />
+                <line x1="4" x2="20" y1="6" y2="6" />
+                <line x1="4" x2="20" y1="18" y2="18" />
+              </svg>
+              <svg
+                id="closeIcon"
+                class="hidden"
+                xmlns="http://www.w3.org/2000/svg"
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div
+          id="mobileMenu"
+          class="hidden absolute top-full left-0 w-full bg-white shadow-xl border-t border-slate-100 md:hidden"
+        >
+          <div class="flex flex-col p-4 gap-2">
+            <a href="#intro" class="mobile-nav-link tap flex items-center gap-3 p-3 rounded-lg hover:bg-blue-50">
+              <span class="text-blue-500">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                  <polyline points="9 22 9 12 15 12 15 22" />
+                </svg>
+              </span>
+              <span class="font-medium text-slate-700">Inicio</span>
+            </a>
+
+            <a href="#finanzas" class="mobile-nav-link tap flex items-center gap-3 p-3 rounded-lg hover:bg-blue-50">
+              <span class="text-blue-500">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <line x1="12" x2="12" y1="2" y2="22" />
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                </svg>
+              </span>
+              <span class="font-medium text-slate-700">Finanzas</span>
+            </a>
+
+            <a
+              href="#preaprobacion"
+              class="mobile-nav-link tap flex items-center gap-3 p-3 rounded-lg hover:bg-blue-50"
+            >
+              <span class="text-blue-500">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+                  <polyline points="14 2 14 8 20 8" />
+                </svg>
+              </span>
+              <span class="font-medium text-slate-700">Preaprobación</span>
+            </a>
+
+            <a href="#prestamos" class="mobile-nav-link tap flex items-center gap-3 p-3 rounded-lg hover:bg-blue-50">
+              <span class="text-blue-500">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect width="20" height="14" x="2" y="5" rx="2" />
+                  <line x1="2" x2="22" y1="10" y2="10" />
+                </svg>
+              </span>
+              <span class="font-medium text-slate-700">Préstamos</span>
+            </a>
+
+            <a href="#busqueda" class="mobile-nav-link tap flex items-center gap-3 p-3 rounded-lg hover:bg-blue-50">
+              <span class="text-blue-500">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+              </span>
+              <span class="font-medium text-slate-700">Búsqueda</span>
+            </a>
+
+            <a href="#errores" class="mobile-nav-link tap flex items-center gap-3 p-3 rounded-lg hover:bg-blue-50">
+              <span class="text-blue-500">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"
+                  />
+                  <path d="M12 9v4" />
+                  <path d="M12 17h.01" />
+                </svg>
+              </span>
+              <span class="font-medium text-slate-700">Errores</span>
+            </a>
+
+            <a href="#contacto" class="mobile-nav-link tap flex items-center gap-3 p-3 rounded-lg hover:bg-blue-50">
+              <span class="text-blue-500">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+              </span>
+              <span class="font-medium text-slate-700">Contacto</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Hero -->
+      <header
+        id="intro"
+        class="pt-28 pb-20 px-4 bg-gradient-to-br from-blue-50 via-indigo-50 to-cyan-50 relative overflow-hidden"
+      >
+        <div class="absolute top-20 right-10 w-72 h-72 bg-blue-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 blob-animation"></div>
+        <div
+          class="absolute bottom-10 left-10 w-72 h-72 bg-cyan-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 blob-animation"
+          style="animation-delay: 2s;"
+        ></div>
+        <div
+          class="absolute top-40 left-1/3 w-48 h-48 bg-indigo-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20 blob-animation"
+          style="animation-delay: 4s;"
+        ></div>
+
+        <div class="max-w-4xl mx-auto text-center relative z-10 fade-in">
+          <div class="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full shadow-sm mb-6">
+            <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+            <span class="text-sm font-medium text-slate-600">Guía Actualizada 2026</span>
+          </div>
+
+          <h1 id="mainTitle" class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">
+            <span class="gradient-text">Tu Primera Casa</span><br />
+            <span class="text-slate-800">en Estados Unidos</span>
+          </h1>
+
+          <p id="subtitle" class="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed">
+            Guía completa para compradores primerizos hispanos. Aprende paso a paso cómo hacer realidad el sueño de tener tu
+            propia casa.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a
+              href="#finanzas"
+              id="ctaButton"
+              class="tap inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-cyan-500 text-white px-8 py-4 rounded-xl font-semibold text-lg shadow-lg shadow-blue-500/30 hover:shadow-xl hover:shadow-blue-500/40 transition-all hover:-translate-y-1"
+            >
+              Comenzar Ahora
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </a>
+
+            <a
+              href="#calculadora"
+              class="tap inline-flex items-center justify-center gap-2 bg-white text-slate-700 px-8 py-4 rounded-xl font-semibold text-lg shadow-md hover:shadow-lg transition-all hover:-translate-y-1 border border-slate-200"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect width="16" height="20" x="4" y="2" rx="2" />
+                <line x1="8" x2="16" y1="6" y2="6" />
+                <line x1="16" x2="16" y1="14" y2="18" />
+                <path d="M16 10h.01" />
+                <path d="M12 10h.01" />
+                <path d="M8 10h.01" />
+                <path d="M12 14h.01" />
+                <path d="M8 14h.01" />
+                <path d="M12 18h.01" />
+                <path d="M8 18h.01" />
+              </svg>
+              Calculadora
+            </a>
+          </div>
+
+          <!-- Quick Stats -->
+          <div class="grid grid-cols-3 gap-4 mt-16 max-w-2xl mx-auto">
+            <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-4 shadow-sm">
+              <div class="text-3xl font-bold text-blue-600">7</div>
+              <div class="text-sm text-slate-500">Pasos Clave</div>
+            </div>
+            <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-4 shadow-sm">
+              <div class="text-3xl font-bold text-cyan-600">3-6</div>
+              <div class="text-sm text-slate-500">Meses Promedio</div>
+            </div>
+            <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-4 shadow-sm">
+              <div class="text-3xl font-bold text-green-600">3%</div>
+              <div class="text-sm text-slate-500">Enganche Mínimo*</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Progress Timeline -->
+      <section class="py-12 px-4 -mt-8 relative z-20">
+        <div class="max-w-4xl mx-auto">
+          <div class="bg-white rounded-3xl shadow-xl p-6 md:p-8">
+            <h2 class="text-xl font-bold text-slate-800 mb-6 flex items-center gap-2">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="text-blue-500"
+              >
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+              Tu Progreso hacia la Casa Propia
+            </h2>
+
+            <div class="relative">
+              <div class="absolute top-5 left-0 w-full h-2 bg-slate-100 rounded-full"></div>
+              <div class="progress-bar absolute top-5 left-0 h-2 rounded-full" style="width: 0%;" id="progressBar"></div>
+
+              <div class="relative flex justify-between">
+                <div class="flex flex-col items-center step-indicator" data-step="1">
+                  <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 font-bold z-10 transition-all">
+                    1
+                  </div>
+                  <span class="text-xs mt-2 text-slate-500 text-center">Finanzas</span>
+                </div>
+                <div class="flex flex-col items-center step-indicator" data-step="2">
+                  <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 font-bold z-10 transition-all">
+                    2
+                  </div>
+                  <span class="text-xs mt-2 text-slate-500 text-center">Pre-aprobación</span>
+                </div>
+                <div class="flex flex-col items-center step-indicator" data-step="3">
+                  <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 font-bold z-10 transition-all">
+                    3
+                  </div>
+                  <span class="text-xs mt-2 text-slate-500 text-center">Préstamo</span>
+                </div>
+                <div class="flex flex-col items-center step-indicator" data-step="4">
+                  <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 font-bold z-10 transition-all">
+                    4
+                  </div>
+                  <span class="text-xs mt-2 text-slate-500 text-center">Búsqueda</span>
+                </div>
+                <div class="flex flex-col items-center step-indicator" data-step="5">
+                  <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 font-bold z-10 transition-all">
+                    5
+                  </div>
+                  <span class="text-xs mt-2 text-slate-500 text-center">¡Llaves!</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-xs text-slate-500 mt-6">
+              *Los mínimos varían por programa y perfil. Esta guía es informativa y no constituye aprobación final.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Finanzas -->
+      <section id="finanzas" class="py-16 px-4">
+        <div class="max-w-4xl mx-auto">
+          <div class="text-center mb-12">
+            <div
+              class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl shadow-lg shadow-green-500/30 mb-4"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="white"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <line x1="12" x2="12" y1="2" y2="22" />
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4">Prepara tus Finanzas</h2>
+            <p class="text-slate-600 max-w-2xl mx-auto">
+              El primer paso es tener tus finanzas en orden. Aquí te explico lo más importante.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <!-- Credit Score -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg card-hover border border-slate-100">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#3b82f6"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect width="20" height="14" x="2" y="5" rx="2" />
+                    <line x1="2" x2="22" y1="10" y2="10" />
+                  </svg>
+                </div>
+
+                <div>
+                  <h3 class="font-bold text-lg text-slate-800 mb-2">Puntaje de Crédito</h3>
+                  <p class="text-slate-600 text-sm mb-4">Tu crédito influye en tasa, aprobación y costo total.</p>
+
+                  <div class="space-y-3">
+                    <div class="flex items-center justify-between p-3 bg-green-50 rounded-lg">
+                      <span class="text-sm font-medium text-green-700">Excelente</span>
+                      <span class="text-sm font-bold text-green-600">740+</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-blue-50 rounded-lg">
+                      <span class="text-sm font-medium text-blue-700">Bueno</span>
+                      <span class="text-sm font-bold text-blue-600">670-739</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-yellow-50 rounded-lg">
+                      <span class="text-sm font-medium text-yellow-700">Regular</span>
+                      <span class="text-sm font-bold text-yellow-600">580-669</span>
+                    </div>
+                    <div class="flex items-center justify-between p-3 bg-red-50 rounded-lg">
+                      <span class="text-sm font-medium text-red-700">Necesita Mejora</span>
+                      <span class="text-sm font-bold text-red-600">&lt;580</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Down Payment -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg card-hover border border-slate-100">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#10b981"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2h0V5z" />
+                    <path d="M2 9v1c0 1.1.9 2 2 2h1" />
+                    <path d="M16 11h0" />
+                  </svg>
+                </div>
+
+                <div>
+                  <h3 class="font-bold text-lg text-slate-800 mb-2">Enganche (Down Payment)</h3>
+                  <p class="text-slate-600 text-sm mb-4">El enganche afecta tu pago, tu aprobación y tu estrategia.</p>
+
+                  <div class="space-y-3">
+                    <div class="p-4 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-xl">
+                      <div class="flex justify-between items-center mb-2">
+                        <span class="font-medium text-slate-700">Mínimo (según programa)</span>
+                        <span class="text-2xl font-bold text-blue-600">3%+</span>
+                      </div>
+                      <p class="text-xs text-slate-500">Depende del producto y del perfil.</p>
+                    </div>
+
+                    <div class="p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl">
+                      <div class="flex justify-between items-center mb-2">
+                        <span class="font-medium text-slate-700">Referencia común</span>
+                        <span class="text-2xl font-bold text-green-600">20%</span>
+                      </div>
+                      <p class="text-xs text-slate-500">Puede reducir/eliminar PMI en algunos casos.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- DTI -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg card-hover border border-slate-100 md:col-span-2">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#8b5cf6"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                  </svg>
+                </div>
+
+                <div class="flex-1">
+                  <h3 class="font-bold text-lg text-slate-800 mb-2">Relación Deuda-Ingreso (DTI)</h3>
+                  <p class="text-slate-600 text-sm mb-4">
+                    DTI = cuánto pagas en deudas vs. cuánto ganas. A menor DTI, más flexible suele ser el escenario.
+                  </p>
+
+                  <div class="bg-slate-50 rounded-xl p-4">
+                    <div class="flex items-center gap-2 mb-3">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="#8b5cf6"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <rect width="16" height="20" x="4" y="2" rx="2" />
+                        <line x1="8" x2="16" y1="6" y2="6" />
+                      </svg>
+                      <span class="font-medium text-slate-700">Fórmula:</span>
+                    </div>
+
+                    <div class="text-center py-4 bg-white rounded-lg">
+                      <span class="text-lg font-mono">DTI = (Deudas Mensuales ÷ Ingreso Bruto Mensual) × 100</span>
+                    </div>
+                  </div>
+
+                  <div class="mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+                    <div class="font-semibold text-emerald-900">Tip rápido</div>
+                    <p class="text-sm text-emerald-800">
+                      Si pagas tarjetas para bajar balances y mantienes estabilidad laboral, normalmente mejoras tu aprobación.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-10 flex justify-center">
+            <a href="#preaprobacion" class="tap inline-flex items-center gap-2 bg-slate-900 text-white px-6 py-3 rounded-xl font-semibold hover:opacity-95 transition">
+              Siguiente: Preaprobación <span>→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Calculator -->
+      <section id="calculadora" class="py-16 px-4 bg-gradient-to-br from-slate-900 to-blue-900">
+        <div class="max-w-4xl mx-auto">
+          <div class="text-center mb-12">
+            <div
+              class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-2xl shadow-lg shadow-cyan-500/30 mb-4"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="white"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect width="16" height="20" x="4" y="2" rx="2" />
+                <line x1="8" x2="16" y1="6" y2="6" />
+              </svg>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Calculadora de Hipoteca</h2>
+            <p class="text-blue-200 max-w-2xl mx-auto">
+              Pago estimado basado en precio, enganche, tasa y plazo (principal + interés).
+            </p>
+          </div>
+
+          <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-6 md:p-8 border border-white/20">
+            <div class="grid md:grid-cols-2 gap-8">
+              <div class="space-y-6">
+                <div>
+                  <label class="block text-sm font-medium text-blue-200 mb-2">Precio de la Casa</label>
+                  <div class="relative">
+                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">$</span>
+                    <input
+                      type="number"
+                      id="homePrice"
+                      value="350000"
+                      class="w-full bg-white/10 border border-white/20 rounded-xl py-3 px-8 text-white text-lg focus:outline-none focus:ring-2 focus:ring-cyan-400 placeholder-slate-400"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-sm font-medium text-blue-200 mb-2">Enganche (%)</label>
+                  <input
+                    type="range"
+                    id="downPaymentPercent"
+                    min="3"
+                    max="30"
+                    value="20"
+                    class="w-full h-2 bg-white/20 rounded-lg appearance-none cursor-pointer"
+                  />
+                  <div class="flex justify-between text-sm text-blue-300 mt-1">
+                    <span>3%</span>
+                    <span id="downPaymentDisplay" class="font-bold text-cyan-400">20%</span>
+                    <span>30%</span>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-sm font-medium text-blue-200 mb-2">Tasa de Interés Anual (%)</label>
+                  <input
+                    type="number"
+                    id="interestRate"
+                    value="6.5"
+                    step="0.1"
+                    class="w-full bg-white/10 border border-white/20 rounded-xl py-3 px-4 text-white text-lg focus:outline-none focus:ring-2 focus:ring-cyan-400"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-sm font-medium text-blue-200 mb-2">Plazo del Préstamo</label>
+                  <div class="grid grid-cols-2 gap-3">
+                    <button
+                      id="term15"
+                      type="button"
+                      class="tap py-3 px-4 rounded-xl border border-white/20 text-white font-medium hover:bg-white/10 transition-colors"
+                    >
+                      15 años
+                    </button>
+                    <button id="term30" type="button" class="tap py-3 px-4 rounded-xl bg-cyan-500 text-white font-medium">
+                      30 años
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-gradient-to-br from-cyan-500/20 to-blue-500/20 rounded-2xl p-6 flex flex-col justify-center">
+                <div class="text-center">
+                  <p class="text-blue-200 text-sm mb-2">Tu Pago Mensual Estimado</p>
+                  <div class="text-5xl md:text-6xl font-bold text-white mb-4" id="monthlyPayment">$1,776</div>
+                  <p class="text-blue-300 text-sm">(Principal + Interés)</p>
+                </div>
+
+                <div class="mt-8 space-y-3">
+                  <div class="flex justify-between text-sm">
+                    <span class="text-blue-200">Monto del Préstamo:</span>
+                    <span class="text-white font-medium" id="loanAmount">$280,000</span>
+                  </div>
+                  <div class="flex justify-between text-sm">
+                    <span class="text-blue-200">Enganche:</span>
+                    <span class="text-white font-medium" id="downPaymentAmount">$70,000</span>
+                  </div>
+                  <div class="flex justify-between text-sm">
+                    <span class="text-blue-200">Total de Intereses:</span>
+                    <span class="text-white font-medium" id="totalInterest">$359,348</span>
+                  </div>
+                </div>
+
+                <div class="mt-6 p-4 rounded-xl bg-white/10 border border-white/20">
+                  <p class="text-xs text-blue-200">
+                    Nota: Esto es una estimación educativa. Impuestos, seguro, HOA y PMI/MIP pueden cambiar tu pago real.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Preaprobación -->
+      <section id="preaprobacion" class="py-16 px-4">
+        <div class="max-w-4xl mx-auto">
+          <div class="text-center mb-12">
+            <div
+              class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-orange-500 to-amber-500 rounded-2xl shadow-lg shadow-orange-500/30 mb-4"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="white"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+                <polyline points="14 2 14 8 20 8" />
+                <path d="m9 15 2 2 4-4" />
+              </svg>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4">Obtén tu Preaprobación</h2>
+            <p class="text-slate-600 max-w-2xl mx-auto">
+              La preaprobación te dice en qué rango podrías comprar y qué necesitas mejorar antes de hacer una oferta. No es
+              miedo, es claridad.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-white rounded-2xl p-6 shadow-lg border border-slate-100 card-hover">
+              <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center mb-4">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#f97316"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 1v22" />
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H7" />
+                </svg>
+              </div>
+              <h3 class="font-bold text-lg text-slate-800 mb-2">Ingresos</h3>
+              <p class="text-slate-600 text-sm">
+                Se revisa cuánto ganas y qué tan estable es tu ingreso. Puede ser W2, 1099 o negocio propio.
+              </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 shadow-lg border border-slate-100 card-hover">
+              <div class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center mb-4">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#f59e0b"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect width="20" height="14" x="2" y="5" rx="2" />
+                  <line x1="2" x2="22" y1="10" y2="10" />
+                  <line x1="6" x2="6.01" y1="15" y2="15" />
+                  <line x1="10" x2="10.01" y1="15" y2="15" />
+                </svg>
+              </div>
+              <h3 class="font-bold text-lg text-slate-800 mb-2">Deudas</h3>
+              <p class="text-slate-600 text-sm">
+                Tarjetas, auto, préstamos estudiantiles. Dos personas con el mismo ingreso pueden calificar distinto por sus
+                deudas.
+              </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 shadow-lg border border-slate-100 card-hover">
+              <div class="w-12 h-12 bg-yellow-100 rounded-xl flex items-center justify-center mb-4">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#eab308"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 2a7 7 0 0 1 7 7c0 2.4-1.1 3.8-2.2 5.1-.9 1.1-1.8 2.2-2.1 3.9H9.3c-.3-1.7-1.2-2.8-2.1-3.9C6.1 12.8 5 11.4 5 9a7 7 0 0 1 7-7z" />
+                  <path d="M9 21h6" />
+                  <path d="M10 18h4" />
+                </svg>
+              </div>
+              <h3 class="font-bold text-lg text-slate-800 mb-2">Crédito</h3>
+              <p class="text-slate-600 text-sm">
+                Se analiza puntaje, historial de pagos y utilización. El objetivo es evitar sorpresas en underwriting.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-8 bg-white rounded-2xl p-6 shadow-lg border border-slate-100">
+            <h3 class="font-bold text-slate-800 mb-3">Checklist – Preaprobación</h3>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="checklist-item p-4 rounded-xl border border-slate-200 bg-slate-50">
+                <div class="flex items-start gap-3">
+                  <div class="mt-1 w-5 h-5 rounded-full bg-emerald-500 flex items-center justify-center text-white text-xs">
+                    ✓
+                  </div>
+                  <div>
+                    <div class="font-semibold text-slate-800">Reunir documentos</div>
+                    <div class="text-sm text-slate-600">Talones, W2/1099, declaraciones, estados de cuenta.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="checklist-item p-4 rounded-xl border border-slate-200 bg-slate-50">
+                <div class="flex items-start gap-3">
+                  <div class="mt-1 w-5 h-5 rounded-full bg-emerald-500 flex items-center justify-center text-white text-xs">
+                    ✓
+                  </div>
+                  <div>
+                    <div class="font-semibold text-slate-800">Revisar tu situación</div>
+                    <div class="text-sm text-slate-600">Crédito, deudas, y ahorros disponibles.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 p-4 rounded-xl bg-amber-50 border border-amber-200">
+              <div class="font-semibold text-amber-900">Nota importante</div>
+              <p class="text-sm text-amber-800">
+                La preaprobación no te obliga a comprar. Te da un mapa: qué ya tienes, qué te falta y cuál es la mejor
+                estrategia.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-10 flex justify-center">
+            <a href="#prestamos" class="tap inline-flex items-center gap-2 bg-slate-900 text-white px-6 py-3 rounded-xl font-semibold hover:opacity-95 transition">
+              Siguiente: Préstamos <span>→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tipos de Préstamos -->
+      <section id="prestamos" class="py-16 px-4 bg-white">
+        <div class="max-w-4xl mx-auto">
+          <div class="text-center mb-12">
+            <div
+              class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-blue-600 to-cyan-500 rounded-2xl shadow-lg shadow-blue-500/30 mb-4"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="white"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect width="20" height="14" x="2" y="5" rx="2" />
+                <line x1="2" x2="22" y1="10" y2="10" />
+              </svg>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4">Tipos de Préstamos</h2>
+            <p class="text-slate-600 max-w-2xl mx-auto">
+              Elegir el préstamo correcto depende de tu objetivo (vivir, remodelar, invertir) y de tu perfil (crédito,
+              ingresos, ahorros).
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            <!-- FHA -->
+            <div class="accordion-item bg-white rounded-2xl shadow-lg overflow-hidden border border-slate-100">
+              <button class="accordion-header w-full p-6 flex items-center justify-between text-left" type="button">
+                <div class="flex items-center gap-4">
+                  <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+                    <span class="text-lg font-extrabold text-blue-600">FHA</span>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-lg text-slate-800">Préstamo FHA</h3>
+                    <p class="text-sm text-slate-500">Popular para compradores primerizos</p>
+                  </div>
+                </div>
+                <svg
+                  class="accordion-icon w-6 h-6 text-slate-400 transition-transform"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <div class="accordion-content">
+                <div class="px-6 pb-6 pt-0 border-t border-slate-100">
+                  <p class="mt-4 text-slate-600 text-sm">
+                    FHA suele ser más flexible con crédito y permite enganche bajo, dependiendo de tu perfil. Es una excelente
+                    opción para tu primera compra.
+                  </p>
+                  <div class="mt-5 grid md:grid-cols-3 gap-4">
+                    <div class="bg-blue-50 rounded-xl p-4">
+                      <div class="text-sm text-blue-700 font-medium mb-1">Enganche típico</div>
+                      <div class="text-2xl font-bold text-blue-900">3.5%</div>
+                    </div>
+                    <div class="bg-blue-50 rounded-xl p-4">
+                      <div class="text-sm text-blue-700 font-medium mb-1">Enfoque</div>
+                      <div class="text-2xl font-bold text-blue-900">Vivienda</div>
+                    </div>
+                    <div class="bg-blue-50 rounded-xl p-4">
+                      <div class="text-sm text-blue-700 font-medium mb-1">Ideal para</div>
+                      <div class="text-2xl font-bold text-blue-900">Primerizos</div>
+                    </div>
+                  </div>
+
+                  <div class="mt-6 flex justify-start">
+                    <a href="#contacto" class="tap inline-flex items-center gap-2 bg-slate-900 text-white px-5 py-3 rounded-xl font-semibold hover:opacity-95 transition">
+                      Revisar mi caso <span>→</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- FHA 203k (NEW) -->
+            <div class="accordion-item bg-white rounded-2xl shadow-lg overflow-hidden border border-slate-100">
+              <button class="accordion-header w-full p-6 flex items-center justify-between text-left" type="button">
+                <div class="flex items-center gap-4">
+                  <div class="w-12 h-12 bg-cyan-100 rounded-xl flex items-center justify-center">
+                    <span class="text-lg font-extrabold text-cyan-600">203k</span>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-lg text-slate-800">FHA 203k (Compra + Remodelación)</h3>
+                    <p class="text-sm text-slate-500">Financia la casa y reparaciones en un solo préstamo</p>
+                  </div>
+                </div>
+                <svg
+                  class="accordion-icon w-6 h-6 text-slate-400 transition-transform"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+
+              <div class="accordion-content">
+                <div class="px-6 pb-6 pt-0 border-t border-slate-100">
+                  <div class="grid md:grid-cols-3 gap-4 mt-4">
+                    <div class="bg-cyan-50 rounded-xl p-4">
+                      <div class="text-sm text-cyan-700 font-medium mb-1">¿Para qué sirve?</div>
+                      <div class="text-base font-bold text-cyan-900">Comprar y reparar</div>
+                    </div>
+                    <div class="bg-cyan-50 rounded-xl p-4">
+                      <div class="text-sm text-cyan-700 font-medium mb-1">Ideal cuando…</div>
+                      <div class="text-base font-bold text-cyan-900">Necesita mejoras</div>
+                    </div>
+                    <div class="bg-cyan-50 rounded-xl p-4">
+                      <div class="text-sm text-cyan-700 font-medium mb-1">Beneficio</div>
+                      <div class="text-base font-bold text-cyan-900">1 cierre, 1 pago</div>
+                    </div>
+                  </div>
+
+                  <p class="mt-4 text-slate-600 text-sm">
+                    El FHA 203k te permite incluir reparaciones (por ejemplo: cocina, pisos, techo, plomería o electricidad) dentro
+                    del préstamo. Se estructura un alcance de trabajo y se administra de forma documentada.
+                  </p>
+
+                  <div class="mt-5 grid md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                      <div class="font-semibold text-slate-800 mb-2">✅ Reparaciones comunes</div>
+                      <ul class="text-sm text-slate-600 space-y-1 list-disc pl-5">
+                        <li>Cocina y baños (funcionales)</li>
+                        <li>Pisos, pintura, ventanas (según alcance)</li>
+                        <li>Techo y sistemas (HVAC / plomería / eléctrico)</li>
+                      </ul>
+                    </div>
+                    <div class="p-4 rounded-xl bg-red-50 border border-red-200">
+                      <div class="font-semibold text-red-800 mb-2">⚠️ No es para</div>
+                      <ul class="text-sm text-red-700 space-y-1 list-disc pl-5">
+                        <li>Mejoras de lujo (piscina nueva, jacuzzi, etc.)</li>
+                        <li>Propiedades solo para renta</li>
+                        <li>“Yo mismo hago el trabajo” (normalmente se requiere contratista)</li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div class="mt-5 p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+                    <div class="font-semibold text-emerald-900 mb-1">Estrategia inteligente</div>
+                    <p class="text-sm text-emerald-800">
+                      Muchas personas ganan ventaja comprando una casa que no se ve “perfecta” y arreglarla con 203k. Si quieres,
+                      reviso contigo si el plan de reparaciones encaja.
+                    </p>
+                  </div>
+
+                  <div class="mt-6 flex justify-start">
+                    <a href="#contacto" class="tap inline-flex items-center gap-2 bg-slate-900 text-white px-5 py-3 rounded-xl font-semibold hover:opacity-95 transition">
+                      Revisar mi caso <span>→</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Convencional -->
+            <div class="accordion-item bg-white rounded-2xl shadow-lg overflow-hidden border border-slate-100">
+              <button class="accordion-header w-full p-6 flex items-center justify-between text-left" type="button">
+                <div class="flex items-center gap-4">
+                  <div class="w-12 h-12 bg-slate-100 rounded-xl flex items-center justify-center">
+                    <span class="text-lg font-extrabold text-slate-700">CONV</span>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-lg text-slate-800">Préstamo Convencional</h3>
+                    <p class="text-sm text-slate-500">Flexible, ideal con crédito sólido</p>
+                  </div>
+                </div>
+                <svg
+                  class="accordion-icon w-6 h-6 text-slate-400 transition-transform"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <div class="accordion-content">
+                <div class="px-6 pb-6 pt-0 border-t border-slate-100">
+                  <p class="mt-4 text-slate-600 text-sm">
+                    Convencional suele funcionar mejor con crédito más fuerte y estabilidad. Dependiendo del perfil, puede ser
+                    eficiente a largo plazo.
+                  </p>
+                  <div class="mt-6 flex justify-start">
+                    <a href="#contacto" class="tap inline-flex items-center gap-2 bg-slate-900 text-white px-5 py-3 rounded-xl font-semibold hover:opacity-95 transition">
+                      Revisar mi caso <span>→</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Investment Loans (NEW) -->
+            <div class="accordion-item bg-white rounded-2xl shadow-lg overflow-hidden border border-slate-100">
+              <button class="accordion-header w-full p-6 flex items-center justify-between text-left" type="button">
+                <div class="flex items-center gap-4">
+                  <div class="w-12 h-12 bg-slate-100 rounded-xl flex items-center justify-center">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#0f172a"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M20 7h-9" />
+                      <path d="M14 17H5" />
+                      <circle cx="17" cy="17" r="3" />
+                      <circle cx="7" cy="7" r="3" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-lg text-slate-800">Préstamos para Inversión</h3>
+                    <p class="text-sm text-slate-500">Para propiedades que NO serán tu vivienda principal</p>
+                  </div>
+                </div>
+                <svg
+                  class="accordion-icon w-6 h-6 text-slate-400 transition-transform"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+
+              <div class="accordion-content">
+                <div class="px-6 pb-6 pt-0 border-t border-slate-100">
+                  <div class="grid md:grid-cols-3 gap-4 mt-4">
+                    <div class="bg-slate-50 rounded-xl p-4">
+                      <div class="text-sm text-slate-700 font-medium mb-1">Enganche típico</div>
+                      <div class="text-2xl font-bold text-slate-900">15–25%</div>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-4">
+                      <div class="text-sm text-slate-700 font-medium mb-1">Tasa</div>
+                      <div class="text-2xl font-bold text-slate-900">Más alta</div>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-4">
+                      <div class="text-sm text-slate-700 font-medium mb-1">Reservas</div>
+                      <div class="text-2xl font-bold text-slate-900">Frecuentes</div>
+                    </div>
+                  </div>
+
+                  <p class="mt-4 text-slate-600 text-sm">
+                    Los préstamos de inversión se usan para renta o inversión (no residencia principal). Normalmente piden más
+                    enganche, buen perfil y, en muchos casos, reservas.
+                  </p>
+
+                  <div class="mt-5 grid md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+                      <div class="font-semibold text-emerald-900 mb-2">✅ Ideal para</div>
+                      <ul class="text-sm text-emerald-800 space-y-1 list-disc pl-5">
+                        <li>Comprar para rentar</li>
+                        <li>Construir portafolio</li>
+                        <li>Estrategias de largo plazo</li>
+                      </ul>
+                    </div>
+                    <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
+                      <div class="font-semibold text-amber-900 mb-2">🧠 Clave para calificar</div>
+                      <ul class="text-sm text-amber-800 space-y-1 list-disc pl-5">
+                        <li>Ingresos y deudas (DTI)</li>
+                        <li>Crédito e historial</li>
+                        <li>Fondos y reservas</li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div class="mt-5 p-4 rounded-xl bg-slate-900 text-white">
+                    <div class="font-semibold mb-1">Pregunta rápida</div>
+                    <p class="text-sm text-slate-200">
+                      ¿La propiedad sería para vivir tú o para renta/inversión? Esa respuesta cambia la estrategia completamente.
+                    </p>
+                  </div>
+
+                  <div class="mt-6 flex justify-start">
+                    <a href="#contacto" class="tap inline-flex items-center gap-2 bg-slate-900 text-white px-5 py-3 rounded-xl font-semibold hover:opacity-95 transition">
+                      Revisar mi caso <span>→</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ITIN -->
+            <div class="accordion-item bg-white rounded-2xl shadow-lg overflow-hidden border border-slate-100">
+              <button class="accordion-header w-full p-6 flex items-center justify-between text-left" type="button">
+                <div class="flex items-center gap-4">
+                  <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center">
+                    <span class="text-lg font-extrabold text-emerald-600">ITIN</span>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-lg text-slate-800">Préstamos ITIN</h3>
+                    <p class="text-sm text-slate-500">Para quienes no tienen Seguro Social</p>
+                  </div>
+                </div>
+                <svg
+                  class="accordion-icon w-6 h-6 text-slate-400 transition-transform"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <div class="accordion-content">
+                <div class="px-6 pb-6 pt-0 border-t border-slate-100">
+                  <p class="mt-4 text-slate-600 text-sm">
+                    Los préstamos ITIN están diseñados para compradores sin SSN. Suelen requerir ITIN vigente, identificación,
+                    historial de ingresos y declaraciones.
+                  </p>
+                  <div class="mt-6 flex justify-start">
+                    <a href="#contacto" class="tap inline-flex items-center gap-2 bg-slate-900 text-white px-5 py-3 rounded-xl font-semibold hover:opacity-95 transition">
+                      Revisar mi caso <span>→</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-10 flex justify-center">
+            <a href="#mitos" class="tap inline-flex items-center gap-2 bg-slate-900 text-white px-6 py-3 rounded-xl font-semibold hover:opacity-95 transition">
+              Siguiente: Mitos vs Realidad <span>→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mitos vs Realidad -->
+      <section id="mitos" class="py-16 px-4 bg-slate-50">
+        <div class="max-w-4xl mx-auto">
+          <div class="text-center mb-12">
+            <div
+              class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl shadow-lg shadow-slate-900/30 mb-4"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="white"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="M9 12l2 2 4-4"></path>
+              </svg>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4">Mitos vs Realidad</h2>
+            <p class="text-slate-600 max-w-2xl mx-auto">
+              Estas ideas equivocadas frenan a muchos compradores. Léelas y avanza con claridad.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 card-hover">
+              <div class="text-xs font-semibold text-red-600 mb-2">MITO</div>
+              <h3 class="font-bold text-slate-800 mb-3">“Necesito 20% de enganche.”</h3>
+              <div class="text-xs font-semibold text-green-700 mb-2">REALIDAD</div>
+              <p class="text-slate-600 text-sm">Muchos compradores califican con 3%–5% o 3.5% según el programa y su perfil.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 card-hover">
+              <div class="text-xs font-semibold text-red-600 mb-2">MITO</div>
+              <h3 class="font-bold text-slate-800 mb-3">“Si hago preguntas me van a presionar.”</h3>
+              <div class="text-xs font-semibold text-green-700 mb-2">REALIDAD</div>
+              <p class="text-slate-600 text-sm">Las preguntas te protegen. Un plan claro reduce estrés y evita sorpresas.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 card-hover">
+              <div class="text-xs font-semibold text-red-600 mb-2">MITO</div>
+              <h3 class="font-bold text-slate-800 mb-3">“Si me aprueban X, debo comprar en ese precio.”</h3>
+              <div class="text-xs font-semibold text-green-700 mb-2">REALIDAD</div>
+              <p class="text-slate-600 text-sm">Tu pago cómodo manda. La meta es estabilidad mensual, no el máximo aprobado.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 card-hover">
+              <div class="text-xs font-semibold text-red-600 mb-2">MITO</div>
+              <h3 class="font-bold text-slate-800 mb-3">“Los costos de cierre no importan.”</h3>
+              <div class="text-xs font-semibold text-green-700 mb-2">REALIDAD</div>
+              <p class="text-slate-600 text-sm">Son parte del plan. Hay estrategias para manejarlos según tu escenario.</p>
+            </div>
+          </div>
+
+          <div class="mt-10 flex justify-center">
+            <a href="#busqueda" class="tap inline-flex items-center gap-2 bg-slate-900 text-white px-6 py-3 rounded-xl font-semibold hover:opacity-95 transition">
+              Siguiente: Búsqueda <span>→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Búsqueda y Oferta -->
+      <section id="busqueda" class="py-16 px-4 bg-white">
+        <div class="max-w-4xl mx-auto">
+          <div class="text-center mb-12">
+            <div
+              class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-2xl shadow-lg shadow-indigo-500/30 mb-4"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="white"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4">Búsqueda de Propiedad y Oferta</h2>
+            <p class="text-slate-600 max-w-2xl mx-auto">
+              Con tu presupuesto y preaprobación, buscas una casa que se alinee con tu pago cómodo. Luego, se presenta una
+              oferta formal.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 card-hover">
+              <h3 class="font-bold text-slate-800 mb-2">Cómo buscar con estrategia</h3>
+              <ul class="text-sm text-slate-600 space-y-2 list-disc pl-5">
+                <li>Prioriza pago mensual cómodo (no el máximo aprobado).</li>
+                <li>Considera ubicación, escuelas, commute y futuro valor.</li>
+                <li>Define “must-haves” vs “nice-to-haves”.</li>
+              </ul>
+            </div>
+
+            <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 card-hover">
+              <h3 class="font-bold text-slate-800 mb-2">La oferta (en simple)</h3>
+              <ul class="text-sm text-slate-600 space-y-2 list-disc pl-5">
+                <li>Precio + fechas + condiciones.</li>
+                <li>Depósito (earnest money) según el acuerdo.</li>
+                <li>Contingencias (inspección, avalúo, financiación).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mt-8 p-6 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <div class="font-semibold text-emerald-900 mb-1">Tip de conversión (que protege)</div>
+            <p class="text-sm text-emerald-800">
+              Antes de ofrecer, revisa con tu prestamista el rango y el pago. Evita enamorarte de una casa que te estresa
+              mensualmente.
+            </p>
+          </div>
+
+          <div class="mt-10 flex justify-center">
+            <a href="#inspeccion" class="tap inline-flex items-center gap-2 bg-slate-900 text-white px-6 py-3 rounded-xl font-semibold hover:opacity-95 transition">
+              Siguiente: Inspección y Avalúo <span>→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Inspección y Avalúo -->
+      <section id="inspeccion" class="py-16 px-4 bg-slate-50">
+        <div class="max-w-4xl mx-auto">
+          <div class="text-center mb-12">
+            <div
+              class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-teal-500 to-emerald-600 rounded-2xl shadow-lg shadow-emerald-500/30 mb-4"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="white"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M10 10.5 8 13l2 2.5"></path>
+                <path d="m14 10.5 2 2.5-2 2.5"></path>
+                <path d="M5 7h14"></path>
+                <path d="M5 17h14"></path>
+              </svg>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4">Inspección y Avalúo</h2>
+            <p class="text-slate-600 max-w-2xl mx-auto">
+              Estas etapas te protegen: verifican condición física y validan el valor de mercado.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-white rounded-2xl p-6 shadow-lg border border-slate-100 card-hover">
+              <h3 class="font-bold text-slate-800 mb-2">Inspección</h3>
+              <p class="text-sm text-slate-600 mb-4">Evalúa la condición de la casa para evitar sorpresas costosas.</p>
+              <ul class="text-sm text-slate-600 space-y-2 list-disc pl-5">
+                <li>Techo</li>
+                <li>Electricidad</li>
+                <li>Plomería</li>
+                <li>HVAC / aire acondicionado</li>
+              </ul>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 shadow-lg border border-slate-100 card-hover">
+              <h3 class="font-bold text-slate-800 mb-2">Avalúo (Appraisal)</h3>
+              <p class="text-sm text-slate-600 mb-4">Confirma si el precio es razonable según ventas comparables.</p>
+              <ul class="text-sm text-slate-600 space-y-2 list-disc pl-5">
+                <li>Si el avalúo sale bajo, se renegocia.</li>
+                <li>Protege al comprador y al prestamista.</li>
+                <li>Puede afectar el monto financiable.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mt-10 flex justify-center">
+            <a href="#underwriting" class="tap inline-flex items-center gap-2 bg-slate-900 text-white px-6 py-3 rounded-xl font-semibold hover:opacity-95 transition">
+              Siguiente: Underwriting <span>→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Underwriting -->
+      <section id="underwriting" class="py-16 px-4 bg-white">
+        <div class="max-w-4xl mx-auto">
+          <div class="text-center mb-12">
+            <div
+              class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-emerald-600 to-green-600 rounded-2xl shadow-lg shadow-green-500/30 mb-4"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="white"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M9 12l2 2 4-4" />
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4">Underwriting</h2>
+            <p class="text-slate-600 max-w-2xl mx-auto">
+              El equipo de underwriting verifica documentos, la casa y que todo cumpla con las reglas del préstamo.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 card-hover">
+              <h3 class="font-bold text-slate-800 mb-2">Qué esperar</h3>
+              <ul class="text-sm text-slate-600 space-y-2 list-disc pl-5">
+                <li>Solicitudes de documentos adicionales.</li>
+                <li>Revisión final del avalúo.</li>
+                <li>Validación de empleo e ingresos.</li>
+              </ul>
+            </div>
+            <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 card-hover">
+              <h3 class="font-bold text-slate-800 mb-2">Cómo ayudar</h3>
+              <ul class="text-sm text-slate-600 space-y-2 list-disc pl-5">
+                <li>Responder rápido a requerimientos.</li>
+                <li>Evitar nuevas deudas grandes.</li>
+                <li>Mantener fondos listos para cierre.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mt-10 flex justify-center">
+            <a href="#errores" class="tap inline-flex items-center gap-2 bg-slate-900 text-white px-6 py-3 rounded-xl font-semibold hover:opacity-95 transition">
+              Siguiente: Errores Comunes <span>→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Errores -->
+      <section id="errores" class="py-16 px-4 bg-slate-50">
+        <div class="max-w-4xl mx-auto">
+          <div class="text-center mb-12">
+            <div
+              class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-red-500 to-rose-600 rounded-2xl shadow-lg shadow-red-500/30 mb-4"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="white"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                <path d="M12 9v4" />
+                <path d="M12 17h.01" />
+              </svg>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4">Errores Comunes</h2>
+            <p class="text-slate-600 max-w-2xl mx-auto">
+              Evita estos tropiezos típicos que pueden retrasar o afectar tu compra.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 card-hover">
+              <h3 class="font-bold text-slate-800 mb-2">Cambiar de trabajo</h3>
+              <p class="text-sm text-slate-600">
+                Cambios recientes de empleo pueden requerir nueva documentación y alargar el proceso.
+              </p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 card-hover">
+              <h3 class="font-bold text-slate-800 mb-2">Nuevas deudas</h3>
+              <p class="text-sm text-slate-600">
+                Comprar un auto o abrir tarjetas puede mover tu DTI y afectar tu aprobación.
+              </p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 card-hover">
+              <h3 class="font-bold text-slate-800 mb-2">No revisar costos</h3>
+              <p class="text-sm text-slate-600">
+                Impuestos, seguro y HOA deben estar en tu presupuesto mensual desde el inicio.
+              </p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 card-hover">
+              <h3 class="font-bold text-slate-800 mb-2">Demoras en documentos</h3>
+              <p class="text-sm text-slate-600">
+                Responder tarde a solicitudes del prestamista puede poner en riesgo la fecha de cierre.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contacto" class="py-16 px-4">
+        <div class="max-w-4xl mx-auto">
+          <div class="text-center mb-12">
+            <div
+              class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-violet-500 to-purple-600 rounded-2xl shadow-lg shadow-violet-500/30 mb-4"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="white"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4">¿Necesitas Ayuda?</h2>
+            <p class="text-slate-600 max-w-2xl mx-auto">
+              Estamos aquí para ayudarte en cada paso del camino hacia tu primera casa.
+            </p>
+          </div>
+
+          <div
+            class="bg-gradient-to-br from-violet-600 to-purple-700 rounded-3xl p-8 md:p-12 text-center text-white relative overflow-hidden"
+          >
+            <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+            <div class="absolute bottom-0 left-0 w-48 h-48 bg-white/10 rounded-full translate-y-1/2 -translate-x-1/2"></div>
+            <div class="relative z-10">
+              <h3 class="text-2xl md:text-3xl font-bold mb-4">Agenda una Consulta Gratuita</h3>
+              <p class="text-violet-200 mb-8 max-w-lg mx-auto">
+                Habla conmigo y te explico tu plan de compra paso a paso: presupuesto, preaprobación, documentos y próximos
+                pasos.
+              </p>
+              <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a
+                  href="tel:+13054790830"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="tap inline-flex items-center justify-center gap-2 bg-white text-violet-700 px-6 py-3 rounded-xl font-semibold hover:bg-violet-50 transition-colors"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                    />
+                  </svg>
+                  (305) 479-0830
+                </a>
+                <a
+                  href="https://wa.me/13054790830"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="tap inline-flex items-center justify-center gap-2 bg-green-500 text-white px-6 py-3 rounded-xl font-semibold hover:bg-green-600 transition-colors"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"
+                    />
+                  </svg>
+                  WhatsApp
+                </a>
+              </div>
+              <div class="mt-8 flex justify-center gap-6">
+                <a
+                  href="https://www.instagram.com/eric.loans/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  id="instagramLink"
+                  class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="white">
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                    <circle cx="12" cy="12" r="4.5" fill="none" stroke="#7c3aed" stroke-width="1.5" />
+                    <circle cx="18.5" cy="5.5" r="1.5" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lead Capture Form -->
+          <div class="bg-white rounded-3xl shadow-xl overflow-hidden mt-8">
+            <div class="p-8 md:p-10">
+              <div class="text-center mb-8">
+                <h3 class="text-2xl md:text-3xl font-bold text-slate-800 mb-3">Agenda tu Llamada Gratuita</h3>
+                <p class="text-slate-600">Déjanos tus datos y te contactaremos para ayudarte con tu primera casa.</p>
+              </div>
+              <div class="grid md:grid-cols-3 gap-4 mb-8">
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="font-semibold text-slate-800">⏱️ Rápido</div>
+                  <div class="text-sm text-slate-600">Te respondo en 24 horas hábiles.</div>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="font-semibold text-slate-800">🔒 Privado</div>
+                  <div class="text-sm text-slate-600">Tu información se usa solo para contactarte.</div>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="font-semibold text-slate-800">✅ Sin presión</div>
+                  <div class="text-sm text-slate-600">Te explico opciones y próximos pasos.</div>
+                </div>
+              </div>
+              <form id="leadForm" class="space-y-5">
+                <div class="grid md:grid-cols-2 gap-5">
+                  <div>
+                    <label for="firstName" class="block text-sm font-medium text-slate-700 mb-2">Nombre *</label>
+                    <input
+                      type="text"
+                      id="firstName"
+                      required
+                      class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-all"
+                      placeholder="Tu nombre"
+                    />
+                  </div>
+                  <div>
+                    <label for="lastName" class="block text-sm font-medium text-slate-700 mb-2">Apellido *</label>
+                    <input
+                      type="text"
+                      id="lastName"
+                      required
+                      class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-all"
+                      placeholder="Tu apellido"
+                    />
+                  </div>
+                </div>
+                <div class="grid md:grid-cols-2 gap-5">
+                  <div>
+                    <label for="email" class="block text-sm font-medium text-slate-700 mb-2">Email *</label>
+                    <input
+                      type="email"
+                      id="email"
+                      required
+                      class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-all"
+                      placeholder="tu@email.com"
+                    />
+                  </div>
+                  <div>
+                    <label for="phone" class="block text-sm font-medium text-slate-700 mb-2">Teléfono *</label>
+                    <input
+                      type="tel"
+                      id="phone"
+                      required
+                      class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-all"
+                      placeholder="(305) 479-0830"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label for="preferredTime" class="block text-sm font-medium text-slate-700 mb-2"
+                    >Horario Preferido para Llamada *</label
+                  >
+                  <select
+                    id="preferredTime"
+                    required
+                    class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-all appearance-none bg-white"
+                    style="
+                      background-image: url('data:image/svg+xml,%3Csvg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'20\\' height=\\'20\\' viewBox=\\'0 0 24 24\\' fill=\\'none\\' stroke=\\'%23475569\\' stroke-width=\\'2\\'%3E%3Cpath d=\\'m6 9 6 6 6-6\\'/%3E%3C/svg%3E');
+                      background-repeat: no-repeat;
+                      background-position: right 1rem center;
+                      background-size: 20px;
+                    "
+                  >
+                    <option value="">Selecciona un horario</option>
+                    <option value="morning">Mañana (9am - 12pm)</option>
+                    <option value="afternoon">Tarde (12pm - 5pm)</option>
+                    <option value="evening">Noche (5pm - 8pm)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="message" class="block text-sm font-medium text-slate-700 mb-2"
+                    >¿En qué podemos ayudarte? (Opcional)</label
+                  >
+                  <textarea
+                    id="message"
+                    rows="4"
+                    class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-all resize-none"
+                    placeholder="Cuéntanos sobre tus planes de compra..."
+                  ></textarea>
+                </div>
+                <button
+                  type="submit"
+                  id="submitBtn"
+                  class="w-full bg-gradient-to-r from-violet-600 to-purple-600 text-white py-4 rounded-xl font-semibold text-lg shadow-lg shadow-violet-500/30 hover:shadow-xl hover:shadow-violet-500/40 transition-all hover:-translate-y-1 flex items-center justify-center gap-2"
+                >
+                  <span id="submitText">Solicitar Llamada</span>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </button>
+                <p class="text-xs text-slate-500 text-center">
+                  Al enviar este formulario, aceptas que te contactemos sobre servicios relacionados con compra de vivienda.
+                </p>
+              </form>
+
+              <!-- Success Message (Hidden by default) -->
+              <div id="successMessage" class="hidden text-center py-8">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-4">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="32"
+                    height="32"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#10b981"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                    <polyline points="22 4 12 14.01 9 11.01" />
+                  </svg>
+                </div>
+                <h4 class="text-2xl font-bold text-slate-800 mb-2">¡Gracias por tu Interés!</h4>
+                <p class="text-slate-600 mb-6">
+                  Hemos recibido tu información. Te contactaremos pronto en el horario que seleccionaste.
+                </p>
+                <button id="resetFormBtn" class="text-violet-600 font-medium hover:text-violet-700 transition-colors">
+                  Enviar otra solicitud
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="py-8 px-4 bg-slate-900 text-slate-400">
+        <div class="max-w-4xl mx-auto text-center">
+          <div class="flex items-center justify-center gap-2 mb-4">
+            <div class="bg-gradient-to-br from-blue-600 to-cyan-500 p-2 rounded-lg text-white">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+              </svg>
+            </div>
+            <span class="font-bold text-white">Guía de Primeros Compradores</span>
+          </div>
+          <p class="text-sm mb-4">
+            Esta guía es solo para fines informativos. Consulta con profesionales licenciados antes de tomar decisiones
+            financieras.
+          </p>
+          <p class="text-xs">© 2026 Todos los derechos reservados</p>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      const defaultConfig = {
+        main_title: "Tu Primera Casa",
+        subtitle:
+          "Guía completa para compradores primerizos hispanos. Aprende paso a paso cómo hacer realidad el sueño de tener tu propia casa.",
+        cta_button_text: "Comenzar Ahora",
+        instagram_link: "https://www.instagram.com/eric.loans/",
+      };
+
+      let config = { ...defaultConfig };
+      let loanTerm = 30;
+
+      const menuToggle = document.getElementById("menuToggle");
+      const mobileMenu = document.getElementById("mobileMenu");
+      const menuIcon = document.getElementById("menuIcon");
+      const closeIcon = document.getElementById("closeIcon");
+      const mobileLinks = document.querySelectorAll(".mobile-nav-link");
+      const app = document.getElementById("app");
+
+      const toggleMenu = () => {
+        mobileMenu.classList.toggle("hidden");
+        menuIcon.classList.toggle("hidden");
+        closeIcon.classList.toggle("hidden");
+      };
+
+      menuToggle?.addEventListener("click", toggleMenu);
+      mobileLinks.forEach((link) =>
+        link.addEventListener("click", () => {
+          if (!mobileMenu.classList.contains("hidden")) {
+            toggleMenu();
+          }
+        })
+      );
+
+      const accordionHeaders = document.querySelectorAll(".accordion-header");
+      accordionHeaders.forEach((header) => {
+        header.addEventListener("click", () => {
+          const content = header.parentElement.querySelector(".accordion-content");
+          const icon = header.querySelector(".accordion-icon");
+          content.classList.toggle("open");
+          icon.classList.toggle("rotate-180");
+        });
+      });
+
+      const homePrice = document.getElementById("homePrice");
+      const downPaymentPercent = document.getElementById("downPaymentPercent");
+      const downPaymentDisplay = document.getElementById("downPaymentDisplay");
+      const interestRate = document.getElementById("interestRate");
+      const term15 = document.getElementById("term15");
+      const term30 = document.getElementById("term30");
+      const monthlyPayment = document.getElementById("monthlyPayment");
+      const loanAmount = document.getElementById("loanAmount");
+      const downPaymentAmount = document.getElementById("downPaymentAmount");
+      const totalInterest = document.getElementById("totalInterest");
+
+      const formatCurrency = (value) =>
+        value.toLocaleString("en-US", {
+          style: "currency",
+          currency: "USD",
+          maximumFractionDigits: 0,
+        });
+
+      const updateCalculator = () => {
+        const price = Number(homePrice.value) || 0;
+        const downPercent = Number(downPaymentPercent.value) || 0;
+        const rate = Number(interestRate.value) || 0;
+
+        downPaymentDisplay.textContent = `${downPercent}%`;
+
+        const down = (price * downPercent) / 100;
+        const principal = price - down;
+        const monthlyRate = rate / 100 / 12;
+        const totalPayments = loanTerm * 12;
+        const payment =
+          monthlyRate === 0
+            ? principal / totalPayments
+            : (principal * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -totalPayments));
+        const totalInterestValue = payment * totalPayments - principal;
+
+        monthlyPayment.textContent = formatCurrency(Math.max(payment, 0));
+        loanAmount.textContent = formatCurrency(Math.max(principal, 0));
+        downPaymentAmount.textContent = formatCurrency(Math.max(down, 0));
+        totalInterest.textContent = formatCurrency(Math.max(totalInterestValue, 0));
+      };
+
+      downPaymentPercent.addEventListener("input", updateCalculator);
+      homePrice.addEventListener("input", updateCalculator);
+      interestRate.addEventListener("input", updateCalculator);
+
+      term15.addEventListener("click", () => {
+        loanTerm = 15;
+        term15.classList.add("bg-cyan-500");
+        term15.classList.remove("border-white/20");
+        term30.classList.remove("bg-cyan-500");
+        term30.classList.add("border-white/20");
+        updateCalculator();
+      });
+
+      term30.addEventListener("click", () => {
+        loanTerm = 30;
+        term30.classList.add("bg-cyan-500");
+        term30.classList.remove("border-white/20");
+        term15.classList.remove("bg-cyan-500");
+        term15.classList.add("border-white/20");
+        updateCalculator();
+      });
+
+      const steps = document.querySelectorAll(".step-indicator");
+      const progressBar = document.getElementById("progressBar");
+      const topProgressBar = document.getElementById("topProgressBar");
+      const stepSections = ["finanzas", "preaprobacion", "prestamos", "busqueda", "contacto"];
+      const updateProgress = () => {
+        const scrollPosition = app.scrollTop + app.clientHeight / 2;
+        let activeSteps = 0;
+        steps.forEach((step, index) => {
+          const section = document.querySelector(`#${stepSections[index]}`);
+          if (section && section.offsetTop <= scrollPosition) {
+            activeSteps += 1;
+            step.firstElementChild.classList.add("bg-blue-500", "text-white");
+            step.firstElementChild.classList.remove("bg-slate-100", "text-slate-400");
+          } else {
+            step.firstElementChild.classList.remove("bg-blue-500", "text-white");
+            step.firstElementChild.classList.add("bg-slate-100", "text-slate-400");
+          }
+        });
+        const progress = (activeSteps - 1) / (steps.length - 1);
+        const progressValue = `${Math.max(progress, 0) * 100}%`;
+        progressBar.style.width = progressValue;
+        topProgressBar.style.width = progressValue;
+      };
+
+      app.addEventListener("scroll", updateProgress);
+      window.addEventListener("load", () => {
+        updateCalculator();
+        updateProgress();
+      });
+
+      async function onConfigChange(newConfig) {
+        config = { ...defaultConfig, ...newConfig };
+
+        const mainTitle = document.getElementById("mainTitle");
+        if (mainTitle) {
+          mainTitle.innerHTML = `<span class="gradient-text">${config.main_title}</span><br><span class="text-slate-800">en Estados Unidos</span>`;
+        }
+
+        const subtitle = document.getElementById("subtitle");
+        if (subtitle) {
+          subtitle.textContent = config.subtitle;
+        }
+
+        const ctaButton = document.getElementById("ctaButton");
+        if (ctaButton) {
+          ctaButton.innerHTML = `${config.cta_button_text} <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>`;
+        }
+
+        const instagramLink = document.getElementById("instagramLink");
+        if (instagramLink) {
+          instagramLink.href = config.instagram_link || defaultConfig.instagram_link;
+        }
+      }
+
+      function mapToCapabilities() {
+        return {
+          recolorables: [],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined,
+        };
+      }
+
+      function mapToEditPanelValues(cfg) {
+        return new Map([
+          ["main_title", cfg.main_title || defaultConfig.main_title],
+          ["subtitle", cfg.subtitle || defaultConfig.subtitle],
+          ["cta_button_text", cfg.cta_button_text || defaultConfig.cta_button_text],
+          ["instagram_link", cfg.instagram_link || defaultConfig.instagram_link],
+        ]);
+      }
+
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange,
+          mapToCapabilities,
+          mapToEditPanelValues,
+        });
+      }
+
+      const leadForm = document.getElementById("leadForm");
+      const submitBtn = document.getElementById("submitBtn");
+      const submitText = document.getElementById("submitText");
+      const successMessage = document.getElementById("successMessage");
+      const resetFormBtn = document.getElementById("resetFormBtn");
+
+      leadForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        submitBtn.disabled = true;
+        submitText.textContent = "Enviando...";
+
+        const firstName = document.getElementById("firstName").value;
+        const lastName = document.getElementById("lastName").value;
+        const email = document.getElementById("email").value;
+        const phone = document.getElementById("phone").value;
+        const preferredTimeSelect = document.getElementById("preferredTime");
+        const preferredTime = preferredTimeSelect.options[preferredTimeSelect.selectedIndex].text;
+        const message = document.getElementById("message").value;
+
+        const googleFormUrl =
+          "https://docs.google.com/forms/d/e/1FAIpQLSclVhhmncL2nv_mjdwExPEHpygWjBV9qPHYn7T-Q-Ip9h_Z5w/formResponse";
+
+        const formData = new FormData();
+        formData.append("entry.42864998", firstName);
+        formData.append("entry.738382049", lastName);
+        formData.append("entry.1891955935", email);
+        formData.append("entry.318209985", phone);
+        formData.append("entry.1734146475", preferredTime);
+        formData.append("entry.1976197016", message || "");
+        formData.append("fvv", "1");
+        formData.append("draftResponse", "[]");
+        formData.append("pageHistory", "0");
+
+        fetch(googleFormUrl, {
+          method: "POST",
+          mode: "no-cors",
+          body: formData,
+        })
+          .then(() => {
+            leadForm.classList.add("hidden");
+            successMessage.classList.remove("hidden");
+
+            submitBtn.disabled = false;
+            submitText.textContent = "Solicitar Llamada";
+
+            const confirmation = document.createElement("div");
+            confirmation.className =
+              "fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50";
+            confirmation.textContent = "✓ Formulario enviado correctamente";
+            document.body.appendChild(confirmation);
+            setTimeout(() => confirmation.remove(), 3000);
+          })
+          .catch(() => {
+            submitBtn.disabled = false;
+            submitText.textContent = "Solicitar Llamada";
+
+            const errorMsg = document.createElement("div");
+            errorMsg.className =
+              "fixed top-4 right-4 bg-red-500 text-white px-6 py-3 rounded-lg shadow-lg z-50";
+            errorMsg.textContent = "✗ No se pudo enviar. Intenta de nuevo.";
+            document.body.appendChild(errorMsg);
+            setTimeout(() => errorMsg.remove(), 3000);
+          });
+      });
+
+      resetFormBtn.addEventListener("click", () => {
+        leadForm.reset();
+        leadForm.classList.remove("hidden");
+        successMessage.classList.add("hidden");
+      });
+    </script>
+  </body>
+</html>
